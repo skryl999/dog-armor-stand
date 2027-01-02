@@ -1,61 +1,59 @@
+<img align="right" src="docs/images/icon.png" width="112" height="112" alt="Wooden dog armor stand on a stone base">
+
 # Dog Armor Stand
 
-Stojan na vlčí brnění pro Minecraft Java Edition 26.4 a 26.4.1. Konstrukce ze smrkových prken a kamenná základna používají stejný model na Fabricu i na Paperu. Nasazené brnění vykresluje Minecraft včetně barvy a prasklin.
+[Česky](README.cs.md) · [Downloads](https://github.com/skryl999/dog-armor-stand/releases) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/skryl999/dog-armor-stand/issues)
 
-## Instalace
+Craft a wooden stand for one piece of wolf armor. You can see its dye color and damage cracks at a glance. Take the armor back whenever you need it, with its name and durability intact.
 
-Hotové soubory jsou ke stažení v [GitHub Releases](https://github.com/skryl999/dog-armor-stand/releases). Lokální sestavení je uloží do `build/distribution/`. Níže jsou názvy pro verzi 0.2.1.
+## Choose your installation
 
-| Kde hraješ | Co nainstalovat |
+Minecraft Java Edition **26.4 and 26.4.1**, Java **25**. In the filenames below, `<version>` is the Dog Armor Stand release number, for example `0.2.2`.
+
+| Where you play | File and installation |
 | --- | --- |
-| Singleplayer s Fabricem | `dogarmorstand-0.2.1.jar` do `mods/` spolu s Fabric API pro danou verzi hry. Použij Java 25 a Fabric Loader 0.20.1 nebo novější. |
-| Fabric server | Plný mod a Fabric API na server i na klienty. |
-| Paper | `dogarmorstand-paper-0.2.1.jar` z vydání do `plugins/`. Server při připojení nabídne odpovídající ZIP z GitHubu. Podrobnosti v [návodu pro Paper](paper/README.md). |
-| Běžný hráč na Paperu | Stačí přijmout serverový balíček nebo nahrát ZIP do `resourcepacks/` a aktivovat ho. |
-| Hráč na Paperu s Fabric Loaderem | Volitelný `dogarmorstand-0.2.1-client-resources.jar` do `mods/` poskytuje stejnou grafiku bez vlastních registrů. Nevyžaduje Fabric API. |
+| Fabric singleplayer | Install `dogarmorstand-<version>.jar` and Fabric API in `mods/`. Use Fabric Loader 0.20.1+ and Fabric API 0.169.4+ built for your Minecraft version. |
+| Fabric multiplayer | The remote server controls the stand. Install the full mod and matching dependencies on the server and every client. Vanilla clients cannot use the Fabric block in this version. |
+| Paper server | Put `dogarmorstand-paper-<version>.jar` in `plugins/`. The server controls the stand and offers the matching resource pack on join. [Configuration (Czech)](paper/README.md) · [Setup and permissions (English)](docs/listings/HANGAR.md). |
+| Player joining Paper | Accept the pack in Minecraft. For manual installation, enable `dogarmorstand-paper-resourcepack-<version>.zip` in `resourcepacks/`. |
+| Fabric client joining Paper | Optionally install `dogarmorstand-<version>-client-resources.jar` to provide the models locally. It uses Fabric Loader alone. Install only one Dog Armor Stand JAR in your client profile. |
 
-**Zvol jen jeden Fabric JAR.** Plný mod obnovuje původní vlastní blok, předmět a blokovou entitu. Pro profil určený výhradně pro Paper stačí klientská varianta. Server může i při lokálně dostupném modelu vyžadovat svůj balíček. Další verze Minecraftu vyžadují novou kontrolu rendereru, formátu prostředků a API.
+The client resources file contains models and translations only. It does not add crafting to a server. A server can still require its own pack. There is no Forge or NeoForge build in 0.2.2. See the [compatibility plan](docs/compatibility.md) for the proposed behavior when switching servers.
 
-## Použití
+## Crafting and controls
 
-Recept se odemyká při připojení do hry. Otevři knihu u pracovního stolu 3 × 3. Pokud nemáš všechny suroviny, vypni filtr vyrobitelných předmětů.
+Open a crafting table and search for **Dog Armor Stand**. Turn off the craftable-only filter if you are missing ingredients. Alternatively, arrange the recipe by hand:
 
-| 1 | 2 | 3 |
+| Left | Middle | Right |
 | --- | --- | --- |
-| Provázek | Klacek | Železný ingot |
+| String | Stick | Iron ingot |
 | Cobblestone slab | Cobblestone slab | Cobblestone slab |
 
-Polož stojan na pevný povrch. Klikni pravým tlačítkem s vlčím brněním pro vložení, prázdnou hlavní rukou pro vyzvednutí. Při rozebrání se uložené brnění vrátí i v kreativním režimu. V survivalu se vrátí také stojan. Na Paperu lze využít i spodní půlblok.
+Leave the third row empty. Place the stand on a solid surface. Right-click it with wolf armor to display it, then right-click with an empty main hand to retrieve it. To dismantle a stand, break the block on Fabric or hit the stand on Paper.
 
-## Společné zdroje
+## Paper upgrades
 
-- `common/src/main/java` – identifikátory, výška brnění a pravidla vkládání a vyjímání.
-- `src/main/resources/assets/dogarmorstand` – jediný zdroj modelů, transformací a překladů pro všechny tři klientské balíčky. Textury smrkových prken, dlažebních kostek i brnění poskytuje hra.
-- `src/main/resources/data/dogarmorstand/recipe/dog_armor_stand.json` – stejný předpis načítá Fabric a ze svého JAR i Paper. Zachovej tvar `crafting_shaped`, jednotlivá ID vanilla surovin a výsledek jeden stojan.
-- `src/main/java` – plný Fabric mod včetně klientského rendereru. Vrstva `WolfArmorLayer` se vyhledá po výměně rendereru. Přístup k seznamu vrstev zajišťuje `dogarmorstand.accesswidener`.
-- `paper/` – serverová implementace a `pack.mcmeta`. Stav uloženého brnění spravuje vždy server daného světa. Přímý přenos uložených světů mezi Fabricem a Paperem není součástí pluginu.
+Back up your world before updating. The plugin migrates supported 0.1.x stands as chunks load. Keep marked `Interaction` entities out of cleanup jobs, since they hold the stored armor. Fabric and Paper use different world data formats.
 
-## Sestavení a ověření
+Since 0.2.1, a blank `resource-pack-url` in `plugins/DogArmorStand/config.yml` means the client will be offered a ZIP from the corresponding public GitHub Release. To disable the offer, set `resource-pack-enabled: false`. If players see a missing model, check pack acceptance and make sure the ZIP matches the server plugin version. If you host the ZIP yourself, update both the file and `resource-pack-sha1` when upgrading.
+
+## Build from source
+
+Use JDK 25. On Windows replace `./gradlew` with `gradlew.bat`.
 
 ```sh
 ./gradlew clean build
 ./gradlew :test :validateAccessWidener -Pminecraft_version=26.4.1 -Pfabric_api_version=0.170.1+26.4.1
 ```
 
-Na Windows použij `gradlew.bat`. Hlavní sestavení cílí na nejnižší podporovanou verzi 26.4. Úloha `distribution` vytvoří čtyři soubory bez testů. `check` spustí také `verifyDistribution`, která srovná obsah prostředků, oba recepty a vazby modelu. Testy Fabricu používají registry a kodeky Minecraftu. Paper testy běží na MockBukkit 4.134.1 s odpovídajícími testovacími registry 26.3; tato závislost se do pluginu nebalí.
+`build/distribution/` contains the four installable files. `verifyDistribution` compares client assets, the shared recipe, and the URL and SHA-1 embedded in the Paper JAR. Tests use Minecraft codecs and MockBukkit. For a fork, pass `-Prelease_repository=owner/repository` to target its public releases.
 
-Před vydáním zkontroluj ve hře orientaci modelu ve všech čtyřech směrech, obarvené a poškozené brnění, chování dvou hráčů, ochrany pozemků, opětovné připojení i návrat do chunku po restartu.
+For maintainers: follow the [publication checklist](docs/publishing.md). Until the matching release is public, test Paper with the local ZIP and `resource-pack-enabled: false`.
 
-## GitHub Actions a vydání
+## License, credits and support
 
-Workflow `Build and release` testuje každý pull request, push do `master` a tag `v*`. Výsledky sestavení jsou v artefaktu `dog-armor-stand`. Úloha `release` běží po úspěšných testech při pushi tagu nebo při ručním vydání z `master`. Tag musí přesně odpovídat `mod_version` v `gradle.properties` daného tagu.
+By **skliba** and the [Dog Armor Stand contributors](https://github.com/skryl999/dog-armor-stand/graphs/contributors). The project's original code, stand model, translations and documentation are covered by the [MIT license](LICENSE). Minecraft and its built-in assets belong to their respective owners. Development and documentation were assisted by generative AI.
 
-Po sloučení změn správce označí otestovaný commit na `master` například `git tag v0.2.1` a odešle `git push origin v0.2.1`. Workflow publikované soubory ze stejného sestavení vystaví v GitHub Releases a ověří anonymní stažení ZIPu. Při změně modelu nebo balíčku vydej novou verzi, aby starší pluginy dál dostaly svůj původní ZIP.
+When reporting a problem, include the Minecraft, loader or Paper, and Dog Armor Stand versions, what you expected and the steps to reproduce it.
 
-### Jak doplnit soubory do existujícího vydání
-
-Pokud vydání vzniklo ručně v rozhraní GitHubu nebo předchozí publikování selhalo, správce otevře [Actions → Build and release](https://github.com/skryl999/dog-armor-stand/actions/workflows/build.yml), zvolí **Run workflow**, jako větev ponechá **master**, do pole `release_tag` zadá například `v0.2.1` a potvrdí **Run workflow**. Prázdné pole spustí pouze sestavení a testy.
-
-Ruční běh načte opravené workflow z `master` a sestaví zdrojový kód z vybraného tagu. Starý tag zachovej. Tlačítko **Re-run failed jobs** v původním běhu by znovu použilo tehdejší workflow. Pokud už vydání existuje, doplní se pouze chybějící soubory. Stávající soubory se stejným názvem se porovnají po bajtech; při rozdílu se publikování zastaví bez přepsání. Název a popis vydání zůstanou zachovány.
-
-Adresu a SHA-1 generuje Gradle uvnitř Paper JAR podle skutečného archivu. Výchozí repozitář lokálního sestavení je `skryl999/dog-armor-stand`; pro vlastní fork použij `-Prelease_repository=uzivatel/repozitar`. CI používá repozitář právě probíhajícího workflow. **Dokud příslušná verze není zveřejněná, pro testy nastav vlastní URL nebo aktivuj ZIP ručně a vypni distribuci pluginem.**
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.

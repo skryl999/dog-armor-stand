@@ -2,8 +2,9 @@ name: DogArmorStand
 version: '${version}'
 main: org.skliba.dogarmorstand.paper.DogArmorStandPlugin
 api-version: '26.4'
-description: A wolf armor stand for Paper servers.
+description: Craft wooden stands to store and display wolf armor on Paper servers.
 authors: [skliba]
+website: https://github.com/skryl999/dog-armor-stand
 commands:
   dogarmorstand:
     description: Gives you a dog armor stand.

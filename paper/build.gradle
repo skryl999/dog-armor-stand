@@ -40,11 +40,19 @@ tasks.withType(JavaCompile).configureEach {
 
 def releaseVersion = project.version
 def githubRepo = providers.gradleProperty('release_repository').orElse('skryl999/dog-armor-stand')
+def licenseFile = rootProject.file('LICENSE')
+jar {
+    from(licenseFile)
+}
 def resourcePack = tasks.register('resourcePack', Zip) {
     archiveFileName = "dogarmorstand-paper-resourcepack-${releaseVersion}.zip"
     destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(licenseFile)
     from('resourcepack') { include 'pack.mcmeta' }
-    from(rootProject.file('src/main/resources')) { include 'assets/**' }
+    from(rootProject.file('src/main/resources')) {
+        include 'assets/**'
+        filesMatching('assets/dogarmorstand/icon.png') { path = 'pack.png' }
+    }
 }
 
 // Keep the release URL and hash inside the JAR, separate from the persistent server config.

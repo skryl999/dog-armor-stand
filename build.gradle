@@ -11,6 +11,10 @@ base {
 
 sourceSets.main.java.srcDir 'common/src/main/java'
 
+tasks.withType(Jar).configureEach {
+    from('LICENSE')
+}
+
 loom {
     accessWidenerPath = file('src/main/resources/dogarmorstand.accesswidener')
 }
@@ -53,8 +57,10 @@ tasks.register('distribution', Sync) {
 tasks.register('verifyDistribution') {
     dependsOn tasks.distribution
     def dir = layout.buildDirectory.dir('distribution')
+    def licenseFile = layout.projectDirectory.file('LICENSE')
     def repo = providers.gradleProperty('release_repository').orElse('skryl999/dog-armor-stand')
     inputs.dir(dir)
+    inputs.file(licenseFile)
     inputs.property('repository', repo)
     doLast {
         def entries = { String fileName ->
@@ -69,11 +75,21 @@ tasks.register('verifyDistribution') {
         def plugin = entries("dogarmorstand-paper-${releaseVersion}.jar")
         def packName = "dogarmorstand-paper-resourcepack-${releaseVersion}.zip"
         def pack = entries(packName)
+        def licenseBytes = licenseFile.asFile.bytes
+        [mod, client, plugin, pack].each { archive ->
+            assert Arrays.equals(archive['LICENSE'], licenseBytes): 'Missing or changed LICENSE in distribution'
+        }
         def metadata = new Properties()
         metadata.load(new ByteArrayInputStream(plugin['release-pack.properties']))
         assert metadata.url == "https://github.com/${repo.get()}/releases/download/v${releaseVersion}/${packName}"
         def zip = new File(dir.get().asFile, packName)
         assert metadata.sha1 == java.security.MessageDigest.getInstance('SHA-1').digest(zip.bytes).encodeHex().toString()
+        // The same image has a different location in a Minecraft resource pack.
+        def iconPath = 'assets/dogarmorstand/icon.png'
+        assert pack['pack.png'] && !pack.containsKey(iconPath)
+        def icon = javax.imageio.ImageIO.read(new ByteArrayInputStream(pack['pack.png']))
+        assert icon.width == 128 && icon.height == 128 && icon.colorModel.hasAlpha()
+        pack[iconPath] = pack.remove('pack.png')
         def assets = { archive -> archive.keySet().findAll { it.startsWith('assets/') }.toSet() }
         assert assets(mod) == assets(client) && assets(mod) == assets(pack)
         assets(mod).each { path ->
@@ -81,6 +97,15 @@ tasks.register('verifyDistribution') {
         }
         def json = { bytes -> new groovy.json.JsonSlurper().parse(bytes, 'UTF-8') }
         assert json(pack['pack.mcmeta']).pack.min_format == [104, 0]
+        [mod, client].each { archive ->
+            def manifest = json(archive['fabric.mod.json'])
+            assert manifest.icon == iconPath
+            assert manifest.version == releaseVersion
+            assert manifest.license == 'MIT'
+            assert manifest.authors.contains('skliba')
+            assert manifest.contact.sources && manifest.contact.issues
+        }
+        assert new String(plugin['plugin.yml'], 'UTF-8').readLines().contains("version: '${releaseVersion}'".toString())
         assert json(mod['fabric.mod.json']).entrypoints.keySet().containsAll(['main', 'client'])
         assert !client.keySet().any { it.endsWith('.class') || it.startsWith('data/') }
         assert plugin['plugin.yml'] && plugin['org/skliba/dogarmorstand/paper/DogArmorStandPlugin.class']

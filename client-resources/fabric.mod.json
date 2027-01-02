@@ -3,6 +3,14 @@
   "id": "dogarmorstand_resources",
   "version": "${version}",
   "name": "Dog Armor Stand – Paper client resources",
+  "icon": "assets/dogarmorstand/icon.png",
+  "description": "Optional stand models and translations for players joining a Paper server running Dog Armor Stand. Contains no gameplay code.",
+  "authors": ["skliba"],
+  "contact": {
+    "homepage": "https://github.com/skryl999/dog-armor-stand",
+    "sources": "https://github.com/skryl999/dog-armor-stand",
+    "issues": "https://github.com/skryl999/dog-armor-stand/issues"
+  },
   "environment": "client",
   "license": "MIT",
   "depends": { "minecraft": ["26.4", "26.4.1"], "java": ">=25" },

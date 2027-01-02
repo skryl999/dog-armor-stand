@@ -3,7 +3,7 @@
 ## Instalace a upgrade
 
 1. Zastav server a zazálohuj svět i konfiguraci. U verze 0.1.x zachovej zálohu až do ověření převodu starších stojánků.
-2. Ponech v `plugins/` pouze aktuální Paper JAR z [GitHub Releases](https://github.com/skryl999/dog-armor-stand/releases), například `dogarmorstand-paper-0.2.1.jar`. Vyžaduje Paper 26.4 nebo 26.4.1 a Java 25.
+2. Ponech v `plugins/` pouze aktuální Paper JAR z [GitHub Releases](https://github.com/skryl999/dog-armor-stand/releases), například `dogarmorstand-paper-0.2.2.jar`. Vyžaduje Paper 26.4 nebo 26.4.1 a Java 25.
 3. Ve výchozím nastavení plugin nabízí odpovídající ZIP z GitHubu. Pokud už balíček nabízíš přes `server.properties`, nastav v pluginu `resource-pack-enabled: false`, aby hráč nedostával dvě nabídky.
 4. Po spuštění zkontroluj log `Registered recipe dogarmorstand:dog_armor_stand`. Odemčení receptu nevyžaduje oprávnění správce. Při neúspěchu plugin zapíše varování. Výsledek se zobrazuje v knize u pracovního stolu, ve stávající kategorii `MISC`.
 
@@ -18,7 +18,9 @@ resource-pack-sha1: ""
 resource-pack-required: false
 ```
 
-**Změna oproti 0.2.0:** prázdná URL včetně původní konfigurace nyní znamená automatickou nabídku z GitHubu. K vypnutí přidej `resource-pack-enabled: false`. Plugin má v JAR přesnou adresu vydání a SHA-1 balíčku, takže další aktualizace nevyžaduje přepis konfigurace. ZIP musí být zveřejněný u příslušného tagu. Například pro 0.2.1: `https://github.com/skryl999/dog-armor-stand/releases/download/v0.2.1/dogarmorstand-paper-resourcepack-0.2.1.zip`.
+**Od 0.2.1** prázdná URL včetně původní konfigurace znamená automatickou nabídku z GitHubu. K vypnutí přidej `resource-pack-enabled: false`. Plugin má v JAR přesnou adresu vydání a SHA-1 balíčku, takže další aktualizace nevyžaduje přepis konfigurace. ZIP musí být zveřejněný u příslušného tagu. Pro 0.2.2: `https://github.com/skryl999/dog-armor-stand/releases/download/v0.2.2/dogarmorstand-paper-resourcepack-0.2.2.zip`.
+
+Při přechodu z 0.2.1 se herní data nemění. ZIP má novou ikonu `pack.png`, licenci a upravený popis. Pokud máš vlastní zrcadlo, aktualizuj ZIP i jeho kontrolní součet. Před zveřejněním tagu testuj s lokálně aktivovaným ZIPem a vypnutou nabídkou pluginu.
 
 K vlastnímu hostování vyplň `resource-pack-url` přímou veřejnou HTTPS adresou a volitelně `resource-pack-sha1` kontrolním součtem vlastního ZIPu (`sha1sum soubor.zip`). Dosavadní vlastní URL má přednost před GitHubem. Při návratu na automatickou distribuci ponech URL prázdnou.
 
